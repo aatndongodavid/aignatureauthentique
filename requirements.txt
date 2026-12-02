@@ -1,0 +1,9 @@
+numpy
+scipy
+opencv-python
+scikit-image
+scikit-learn
+matplotlib
+pandas
+joblib
+torch  # optionnel : uniquement pour le réseau siamois

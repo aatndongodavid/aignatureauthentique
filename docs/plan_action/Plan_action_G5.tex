@@ -1,0 +1,356 @@
+% Plan d'action - Groupe G5. Compiler avec pdfLaTeX (deux passes).
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[a4paper,left=20mm,right=20mm,top=30mm,bottom=25mm,headheight=34pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,positioning,shapes.geometric}
+\usepackage{graphicx,tabularx,array,amsmath,amssymb,fancyhdr,titlesec,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{nuit}{HTML}{0B2745}
+\definecolor{bleu}{HTML}{004675}
+\definecolor{orr}{HTML}{B08D3C}
+\definecolor{orclair}{HTML}{E3CD8F}
+\definecolor{ivoire}{HTML}{FBF8F0}
+\definecolor{filet}{HTML}{E4DCC8}
+\colorlet{orpale}{orclair!35}
+\colorlet{bleupale}{bleu!7}
+\colorlet{bleuclair}{bleu!12}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\entete}[1]{\color{white}\footnotesize\MakeUppercase{#1}}
+\newcommand{\nom}[1]{\textbf{\color{bleu}#1}}
+\newcommand{\intertitre}[1]{\vspace{4mm}{\color{orr}\footnotesize\MakeUppercase{#1}}\par}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\color{nuit}\LARGE}{\color{orr}\Huge\thesection}{5mm}{}[{\color{orr}\vspace{1mm}\rule{26mm}{1.6pt}}]
+\setlist[enumerate]{label={\color{orr}\arabic*},leftmargin=8mm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=10mm]{logo_enspd.png}}
+\fancyhead[R]{\footnotesize\color{gray}\MakeUppercase{Traitement d'image \textperiodcentered{} Plan d'action}}
+\fancyfoot[L]{\footnotesize\color{gray}ENSPD \textperiodcentered{} Master 1 SDIA}
+\fancyfoot[C]{\tikz[baseline=(n.base)]\node[circle,draw=orr,text=nuit,inner sep=2pt,minimum size=7mm](n){\thepage};}
+\fancyfoot[R]{\footnotesize\color{gray}Groupe G5 \textperiodcentered{} Thème 5}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{orr}\hrule height\headrulewidth width\headwidth}}
+
+% Fiche d'un membre
+\newcommand{\fiche}[4]{%
+  \par\vspace{3mm}\noindent\colorbox{nuit}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{1mm}%
+  {\color{white}\large #1}\hfill{\color{orclair}\footnotesize\MakeUppercase{Relu par #4}}\\%
+  {\color{orclair}\footnotesize #2 \textperiodcentered{} #3}\vspace{1mm}}}\par\nointerlineskip
+  {\color{orr}\rule{\linewidth}{1.4pt}}\par}
+
+\begin{document}
+
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ivoire] (current page.south west) rectangle (current page.north east);
+  \draw[orr,line width=1.4pt] ($(current page.south west)+(9mm,9mm)$) rectangle ($(current page.north east)-(9mm,9mm)$);
+  \draw[orr,line width=.5pt] ($(current page.south west)+(11mm,11mm)$) rectangle ($(current page.north east)-(11mm,11mm)$);
+  \node[align=center,text=nuit,font=\large] at ($(current page.north)-(0,31mm)$)
+    {\MakeUppercase{École Nationale Supérieure}\\[2mm]\MakeUppercase{Polytechnique de Douala}};
+  \node at ($(current page.north)-(0,70mm)$) {\includegraphics[height=43mm]{logo_enspd.png}};
+  \node[text=gray] at ($(current page.north)-(0,101mm)$) {Master 1 \textperiodcentered{} Sciences des données et Intelligence artificielle};
+  \node[text=orr,font=\footnotesize] at ($(current page.north)-(0,109mm)$) {\MakeUppercase{T r a i t e m e n t \quad d ' i m a g e}};
+  \fill[nuit] ($(current page.north west)+(14mm,-120mm)$) rectangle ($(current page.north east)+(-14mm,-180mm)$);
+  \draw[orr,line width=2pt] ($(current page.north west)+(14mm,-120mm)$) -- ($(current page.north east)+(-14mm,-120mm)$);
+  \draw[orr,line width=2pt] ($(current page.north west)+(14mm,-180mm)$) -- ($(current page.north east)+(-14mm,-180mm)$);
+  \node[text=orclair,font=\fontsize{36}{40}\selectfont] at ($(current page.north)-(0,139mm)$) {Plan d'action};
+  \node[text=orr] at ($(current page.north)-(0,151mm)$) {$\blacklozenge\qquad\blacklozenge\qquad\blacklozenge$};
+  \node[align=center,text=white,font=\Large] at ($(current page.north)-(0,166mm)$)
+    {Vérification de l'authenticité\\d'une signature manuscrite};
+  \node[text=nuit] at ($(current page.north)-(0,193mm)$) {Thème 5 \textperiodcentered{} Groupe G5 \textperiodcentered{} Cinq jours};
+  \node[text=orr,font=\footnotesize] at ($(current page.north)-(0,206mm)$) {\MakeUppercase{Équipe projet}};
+  \node[align=center,text=nuit,font=\large] at ($(current page.north)-(0,219mm)$)
+    {David {\color{orr}$\blacklozenge$} Martha {\color{orr}$\blacklozenge$} Chloe\\[1mm]Prudencia {\color{orr}$\blacklozenge$} Patrick};
+  \node[text=gray,font=\small] at ($(current page.south)+(0,24mm)$) {\MakeUppercase{Novembre 2026}};
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{2}
+
+
+\renewcommand{\contentsname}{Sommaire}\tableofcontents
+
+\section{Contexte et objectif}
+
+{\large\color{nuit}En cinq jours, livrer un système qui décide, à partir de quelques signatures de référence, si une nouvelle signature est authentique ou imitée.\par}
+
+Une banque ou une administration doit vérifier que la signature apposée sur un document correspond aux signatures de référence de la personne concernée, et non à une imitation.
+
+Jeu public CEDAR : 55 signataires, avec 24 signatures authentiques et 24 imitations chacun, soit 2 640 images. Aucune signature réelle ne doit être collectée.
+
+\begin{center}\colorbox{nuit}{\parbox{34mm}{\centering\vspace{1mm}{\color{orclair}\LARGE 5}\\{\color{white}\footnotesize\MakeUppercase{jours}}\vspace{1mm}}}\hfill\colorbox{nuit}{\parbox{34mm}{\centering\vspace{1mm}{\color{orclair}\LARGE 5}\\{\color{white}\footnotesize\MakeUppercase{membres}}\vspace{1mm}}}\hfill\colorbox{nuit}{\parbox{34mm}{\centering\vspace{1mm}{\color{orclair}\LARGE 55}\\{\color{white}\footnotesize\MakeUppercase{signataires}}\vspace{1mm}}}\hfill\colorbox{nuit}{\parbox{34mm}{\centering\vspace{1mm}{\color{orclair}\LARGE 2\,640}\\{\color{white}\footnotesize\MakeUppercase{images}}\vspace{1mm}}}\end{center}
+
+\intertitre{Livrables attendus}
+
+{\small\renewcommand{\arraystretch}{1.45}\rowcolors{2}{ivoire}{white}
+\begin{tabularx}{\linewidth}{L{46mm}Y}
+\rowcolor{nuit}\entete{Livrable} & \entete{Critère de réussite} \\
+\nom{Système de vérification} & Rend une décision pour tout signataire à partir de ses références \\ \arrayrulecolor{filet}\hline
+\nom{Taux d'erreur} & FAR, FRR et EER mesurés sur les 55 signataires \\ \arrayrulecolor{filet}\hline
+\nom{Courbe ROC} & Tracée avec l'AUC, pour chaque modèle comparé \\ \arrayrulecolor{filet}\hline
+\nom{Analyse des erreurs} & Cas illustrés, causes probables vérifiées sur les images \\ \arrayrulecolor{filet}\hline
+\nom{Rapport et soutenance} & Résultats reproductibles par un autre membre du groupe \\ \arrayrulecolor{filet}\hline
+\end{tabularx}}\par
+
+\clearpage\section{L'équipe}
+
+Chaque membre porte un lot et relit le travail d'un autre.
+
+{\small\renewcommand{\arraystretch}{1.45}\rowcolors{2}{ivoire}{white}
+\begin{tabularx}{\linewidth}{L{22mm}YYL{22mm}}
+\rowcolor{nuit}\entete{Membre} & \entete{Lot} & \entete{Rôle complémentaire} & \entete{Relu par} \\
+\nom{Martha} & Données et prétraitement & Documentation des données & Chloe \\ \arrayrulecolor{filet}\hline
+\nom{Chloe} & Extraction des caractéristiques & Figures explicatives & David \\ \arrayrulecolor{filet}\hline
+\nom{David} & Modèles de décision & Coordination et intégration & Prudencia \\ \arrayrulecolor{filet}\hline
+\nom{Prudencia} & Évaluation des performances & Contrôle du protocole & Patrick \\ \arrayrulecolor{filet}\hline
+\nom{Patrick} & Analyse des erreurs & Démonstration et rapport & Martha \\ \arrayrulecolor{filet}\hline
+\end{tabularx}}\par
+
+\section{Démarche technique}
+
+Des méthodes classiques, mesurables rapidement. Les formats d'échange sont fixés au jour 1 pour que chacun avance en parallèle.
+
+\begin{center}\begin{tikzpicture}[etape/.style={draw=filet,fill=white,minimum width=29mm,minimum height=17mm,align=center,font=\footnotesize,text=nuit}]
+\node[etape] (e0) at (0.0mm,0) {{\color{orr}\large 1}\\\textbf{Prétraitement}\\{\color{gray}\itshape Martha}};
+\draw[bleu,line width=2pt] (e0.north west) -- (e0.north east);
+\node[etape] (e1) at (33.5mm,0) {{\color{orr}\large 2}\\\textbf{Caractéristiques}\\{\color{gray}\itshape Chloe}};
+\draw[bleu,line width=2pt] (e1.north west) -- (e1.north east);
+\draw[->,orr,line width=1pt] (e0) -- (e1);
+\node[etape] (e2) at (67.0mm,0) {{\color{orr}\large 3}\\\textbf{Décision}\\{\color{gray}\itshape David}};
+\draw[bleu,line width=2pt] (e2.north west) -- (e2.north east);
+\draw[->,orr,line width=1pt] (e1) -- (e2);
+\node[etape] (e3) at (100.5mm,0) {{\color{orr}\large 4}\\\textbf{Évaluation}\\{\color{gray}\itshape Prudencia}};
+\draw[bleu,line width=2pt] (e3.north west) -- (e3.north east);
+\draw[->,orr,line width=1pt] (e2) -- (e3);
+\node[etape] (e4) at (134.0mm,0) {{\color{orr}\large 5}\\\textbf{Analyse}\\{\color{gray}\itshape Patrick}};
+\draw[bleu,line width=2pt] (e4.north west) -- (e4.north east);
+\draw[->,orr,line width=1pt] (e3) -- (e4);
+\end{tikzpicture}\end{center}
+
+{\small\renewcommand{\arraystretch}{1.45}\rowcolors{2}{ivoire}{white}
+\begin{tabularx}{\linewidth}{L{30mm}YL{34mm}}
+\rowcolor{nuit}\entete{Étape} & \entete{Travail réalisé} & \entete{Sortie} \\
+\nom{Prétraitement} & Filtre médian, seuillage d'Otsu, nettoyage, recadrage, taille normalisée & Image binaire \\ \arrayrulecolor{filet}\hline
+\nom{Caractéristiques} & Forme globale, projections, squelette, HOG, LBP & Vecteurs de mesures \\ \arrayrulecolor{filet}\hline
+\nom{Décision} & Distances aux références, puis régression logistique et SVM & Un score \\ \arrayrulecolor{filet}\hline
+\nom{Évaluation} & Validation croisée par signataire, FAR, FRR, EER, ROC & Tableaux et courbes \\ \arrayrulecolor{filet}\hline
+\nom{Analyse} & Erreurs par signataire, exemples illustrés, démonstration & Constats \\ \arrayrulecolor{filet}\hline
+\end{tabularx}}\par
+
+Le réseau siamois est écarté du plan : cinq jours laissent trop peu de temps pour l'entraîner et le vérifier. Il figurera en perspective dans le rapport.
+
+\clearpage\section{Calendrier des cinq jours}
+
+Les trois premiers jours construisent le système, le quatrième mesure et analyse, le cinquième prépare le rendu.
+
+{\footnotesize\renewcommand{\arraystretch}{1.5}\arrayrulecolor{white}\setlength{\arrayrulewidth}{1.4pt}
+\begin{tabularx}{\linewidth}{|L{22mm}|*{5}{>{\centering\arraybackslash}X|}}
+\hline
+\rowcolor{nuit}\entete{Membre} & \entete{Jour 1} & \entete{Jour 2} & \entete{Jour 3} & \entete{Jour 4} & \entete{Jour 5} \\ \hline
+\cellcolor{nuit}\textbf{\color{orclair}Martha} & \cellcolor{bleupale}Obtenir et vérifier CEDAR & \cellcolor{bleupale}Prétraitement & \cellcolor{bleupale}Corriger les cas ratés & \cellcolor{orpale}Rédiger sa partie & \textit{\color{gray}Relecture} \rule[-6mm]{0pt}{14mm}\\ \hline
+\cellcolor{nuit}\textbf{\color{orclair}Chloe} & \cellcolor{bleupale}Format des vecteurs & \cellcolor{bleupale}Forme, profils, squelette & \cellcolor{bleupale}HOG et LBP & \cellcolor{orpale}Rédiger sa partie & \textit{\color{gray}Relecture} \rule[-6mm]{0pt}{14mm}\\ \hline
+\cellcolor{nuit}\textbf{\color{orclair}David} & \cellcolor{bleupale}Dépôt et architecture & \cellcolor{bleupale}Méthode par distance & \cellcolor{bleupale}Chaîne, logistique, SVM & \cellcolor{orpale}Comparer et figer & \cellcolor{orpale}Rédiger et répéter \rule[-6mm]{0pt}{14mm}\\ \hline
+\cellcolor{nuit}\textbf{\color{orclair}Prudencia} & \cellcolor{bleupale}Protocole & \cellcolor{bleupale}FAR, FRR, EER, ROC & \cellcolor{bleupale}Première évaluation & \cellcolor{orpale}Tableaux et courbes & \cellcolor{orpale}Rédiger les résultats \rule[-6mm]{0pt}{14mm}\\ \hline
+\cellcolor{nuit}\textbf{\color{orclair}Patrick} & \cellcolor{bleupale}Plan du rapport & \textit{\color{gray}Relecture} & \cellcolor{bleupale}Outil de visualisation & \cellcolor{orpale}Analyser les erreurs & \cellcolor{orpale}Assembler et démontrer \rule[-6mm]{0pt}{14mm}\\ \hline
+\end{tabularx}}\par
+
+\intertitre{Jalons de fin de journée}
+
+\begin{center}\begin{tikzpicture}
+\draw[orr,line width=1pt] (0,0) -- (136mm,0);
+\node[diamond,draw=orr,fill=nuit,text=orclair,font=\footnotesize,inner sep=1.5pt,minimum size=11mm] at (0mm,0) {J1};
+\node[anchor=north,align=center,text width=29mm,font=\footnotesize] at (0mm,-8mm) {\textbf{\color{nuit}Cadrage}\\{\color{gray}Données vérifiées et protocole validé}};
+\node[diamond,draw=orr,fill=nuit,text=orclair,font=\footnotesize,inner sep=1.5pt,minimum size=11mm] at (34mm,0) {J2};
+\node[anchor=north,align=center,text width=29mm,font=\footnotesize] at (34mm,-8mm) {\textbf{\color{nuit}Briques}\\{\color{gray}Chaque lot fonctionne séparément}};
+\node[diamond,draw=orr,fill=nuit,text=orclair,font=\footnotesize,inner sep=1.5pt,minimum size=11mm] at (68mm,0) {J3};
+\node[anchor=north,align=center,text width=29mm,font=\footnotesize] at (68mm,-8mm) {\textbf{\color{nuit}Assemblage}\\{\color{gray}Chaîne complète avec un premier EER}};
+\node[diamond,draw=orr,fill=nuit,text=orclair,font=\footnotesize,inner sep=1.5pt,minimum size=11mm] at (102mm,0) {J4};
+\node[anchor=north,align=center,text width=29mm,font=\footnotesize] at (102mm,-8mm) {\textbf{\color{nuit}Résultats}\\{\color{gray}Code et résultats figés le soir}};
+\node[diamond,draw=orr,fill=nuit,text=orclair,font=\footnotesize,inner sep=1.5pt,minimum size=11mm] at (136mm,0) {J5};
+\node[anchor=north,align=center,text width=29mm,font=\footnotesize] at (136mm,-8mm) {\textbf{\color{nuit}Rendu}\\{\color{gray}Rapport et soutenance prêts}};
+\end{tikzpicture}\end{center}
+
+\textbf{Point de contrôle du jour 3.} Si la chaîne complète ne produit pas un premier EER le soir, le groupe garde la méthode par distance et la régression logistique, et concentre tout l'effort sur les résultats.
+
+\clearpage\section{Feuilles de route}
+
+Une case se coche lorsque la personne relectrice a validé la tâche.
+
+\fiche{Martha}{Données et prétraitement}{Documentation des données}{Chloe}
+
+{\small\arrayrulecolor{filet}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{L{8mm}Yr}
+\textbf{\color{orr}J1} & Récupérer CEDAR, vérifier 55 signataires, 1 320 authentiques et 1 320 imitations, explorer le fond des images & $\square$ \\ \hline
+\textbf{\color{orr}J2} & Écrire le prétraitement et montrer des exemples avant et après & $\square$ \\ \hline
+\textbf{\color{orr}J3} & Corriger les cas ratés et documenter les choix & $\square$ \\ \hline
+\textbf{\color{orr}J4} & Rédiger les parties Données et Prétraitement du rapport & $\square$ \\ \hline
+\end{tabularx}}\par
+
+\fiche{Chloe}{Extraction des caractéristiques}{Figures explicatives}{David}
+
+{\small\arrayrulecolor{filet}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{L{8mm}Yr}
+\textbf{\color{orr}J1} & Fixer le format des vecteurs de mesures & $\square$ \\ \hline
+\textbf{\color{orr}J2} & Coder les mesures de forme, les projections et le squelette & $\square$ \\ \hline
+\textbf{\color{orr}J3} & Ajouter HOG et LBP, puis calculer les mesures de tout le jeu & $\square$ \\ \hline
+\textbf{\color{orr}J4} & Rédiger la partie Caractéristiques avec ses figures & $\square$ \\ \hline
+\end{tabularx}}\par
+
+\fiche{David}{Modèles de décision}{Coordination et intégration}{Prudencia}
+
+{\small\arrayrulecolor{filet}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{L{8mm}Yr}
+\textbf{\color{orr}J1} & Créer le dépôt partagé, l'architecture du code et l'environnement Python & $\square$ \\ \hline
+\textbf{\color{orr}J2} & Coder la méthode de base par distance aux références & $\square$ \\ \hline
+\textbf{\color{orr}J3} & Assembler la chaîne complète, ajouter régression logistique et SVM & $\square$ \\ \hline
+\textbf{\color{orr}J4} & Comparer les modèles avec 3, 5 et 10 références, puis figer le code & $\square$ \\ \hline
+\textbf{\color{orr}J5} & Rédiger la partie Décision et répéter la soutenance & $\square$ \\ \hline
+\end{tabularx}}\par
+
+\clearpage
+
+\fiche{Prudencia}{Évaluation des performances}{Contrôle du protocole}{Patrick}
+
+{\small\arrayrulecolor{filet}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{L{8mm}Yr}
+\textbf{\color{orr}J1} & Écrire le protocole : plis par signataire, références, choix du seuil & $\square$ \\ \hline
+\textbf{\color{orr}J2} & Coder FAR, FRR, EER et ROC, les tester sur des scores vérifiables à la main & $\square$ \\ \hline
+\textbf{\color{orr}J3} & Évaluer la première chaîne complète & $\square$ \\ \hline
+\textbf{\color{orr}J4} & Produire le tableau comparatif, les courbes et les écarts entre plis & $\square$ \\ \hline
+\textbf{\color{orr}J5} & Rédiger les parties Protocole et Résultats & $\square$ \\ \hline
+\end{tabularx}}\par
+
+\fiche{Patrick}{Analyse des erreurs}{Démonstration et rapport}{Martha}
+
+{\small\arrayrulecolor{filet}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{L{8mm}Yr}
+\textbf{\color{orr}J1} & Préparer le plan du rapport et le partager & $\square$ \\ \hline
+\textbf{\color{orr}J3} & Écrire l'outil qui affiche une signature testée à côté de ses références & $\square$ \\ \hline
+\textbf{\color{orr}J4} & Analyser les signataires difficiles, les imitations acceptées et les rejets à tort & $\square$ \\ \hline
+\textbf{\color{orr}J5} & Assembler le rapport et les diapositives, préparer la démonstration & $\square$ \\ \hline
+\end{tabularx}}\par
+
+\intertitre{Une tâche est terminée lorsque}
+
+\begin{enumerate}
+\item Le code s'exécute sur la machine de la personne relectrice.
+\item Le résultat est reproductible avec la même graine.
+\item La partie correspondante du rapport est rédigée.
+\end{enumerate}
+
+\clearpage\section{Protocole d'évaluation}
+
+Deux erreurs s'opposent : accepter une imitation, ou rejeter la vraie personne. Le seuil règle l'équilibre entre les deux.
+
+\begin{align*}
+\mathrm{FAR} &= \frac{\text{imitations acceptées}}{\text{imitations testées}} &
+\mathrm{FRR} &= \frac{\text{authentiques rejetées}}{\text{authentiques testées}}
+\end{align*}
+L'EER (taux d'égale erreur) est le taux mesuré au seuil où $\mathrm{FAR} = \mathrm{FRR}$. La courbe ROC représente le taux d'acceptation des signatures authentiques ($1 - \mathrm{FRR}$) en fonction du FAR, pour tous les seuils. L'aire sous la courbe (AUC) résume la qualité de la séparation.
+
+\intertitre{Validation croisée : 55 signataires en 5 groupes de 11}
+
+\begin{center}\begin{tikzpicture}[font=\footnotesize]
+\node[anchor=west,text=nuit] at (0,0mm) {Pli 1};
+\node[fill=orr,text=white,minimum width=29mm,minimum height=6.6mm] at (32mm,0mm) {Test : 11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (62mm,0mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (92mm,0mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (122mm,0mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (152mm,0mm) {11};
+\node[anchor=west,text=nuit] at (0,-8mm) {Pli 2};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (32mm,-8mm) {11};
+\node[fill=orr,text=white,minimum width=29mm,minimum height=6.6mm] at (62mm,-8mm) {Test : 11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (92mm,-8mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (122mm,-8mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (152mm,-8mm) {11};
+\node[anchor=west,text=nuit] at (0,-16mm) {Pli 3};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (32mm,-16mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (62mm,-16mm) {11};
+\node[fill=orr,text=white,minimum width=29mm,minimum height=6.6mm] at (92mm,-16mm) {Test : 11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (122mm,-16mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (152mm,-16mm) {11};
+\node[anchor=west,text=nuit] at (0,-24mm) {Pli 4};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (32mm,-24mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (62mm,-24mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (92mm,-24mm) {11};
+\node[fill=orr,text=white,minimum width=29mm,minimum height=6.6mm] at (122mm,-24mm) {Test : 11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (152mm,-24mm) {11};
+\node[anchor=west,text=nuit] at (0,-32mm) {Pli 5};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (32mm,-32mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (62mm,-32mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (92mm,-32mm) {11};
+\node[fill=bleuclair,text=nuit,minimum width=29mm,minimum height=6.6mm] at (122mm,-32mm) {11};
+\node[fill=orr,text=white,minimum width=29mm,minimum height=6.6mm] at (152mm,-32mm) {Test : 11};
+\end{tikzpicture}\end{center}
+
+{\footnotesize\color{gray}À chaque pli, 44 signataires servent à l'entraînement (bleu) et 11 au test (or). Chaque personne est testée une seule fois.}
+
+\intertitre{Règles non négociables}
+
+\begin{enumerate}
+\item La validation croisée sépare les signataires en 5 groupes : une personne testée ne sert jamais à l'entraînement.
+\item Le seuil de décision se choisit sur les signataires d'entraînement, jamais sur ceux du test.
+\item Une signature utilisée comme référence n'est jamais testée.
+\item Les tirages aléatoires utilisent une graine fixe.
+\item Un score presque parfait déclenche une vérification des fuites de données et du biais de fond.
+\end{enumerate}
+
+\clearpage\section{Organisation et risques}
+
+{\small\renewcommand{\arraystretch}{1.45}\rowcolors{2}{ivoire}{white}
+\begin{tabularx}{\linewidth}{L{35mm}Y}
+\rowcolor{nuit}\entete{Règle} & \entete{Engagement} \\
+\nom{Point quotidien} & 15 minutes chaque matin : fait, bloqué, à faire. \\ \arrayrulecolor{filet}\hline
+\nom{Code} & Un dépôt Git partagé, une branche par lot, une relecture avant fusion. \\ \arrayrulecolor{filet}\hline
+\nom{Données} & Les images CEDAR ne vont ni dans le dépôt ni en ligne. La source est citée. \\ \arrayrulecolor{filet}\hline
+\nom{Rapport} & Chaque membre rédige la partie qui correspond à son lot. \\ \arrayrulecolor{filet}\hline
+\end{tabularx}}\par
+
+\intertitre{Risques et parades}
+
+{\small\renewcommand{\arraystretch}{1.45}\rowcolors{2}{ivoire}{white}
+\begin{tabularx}{\linewidth}{L{40mm}L{37mm}YL{20mm}}
+\rowcolor{nuit}\entete{Risque} & \entete{Signe d'alerte} & \entete{Parade} & \entete{Suivi} \\
+\nom{CEDAR long à télécharger} & Pas de données le jour 1 à midi & Un seul téléchargement, puis partage par clé USB & Martha \\ \arrayrulecolor{filet}\hline
+\nom{Un lot bloque les suivants} & Livrable absent en fin de journée & Formats fixés au jour 1, données fictives en attendant & David \\ \arrayrulecolor{filet}\hline
+\nom{Scores trompeurs} & EER proche de 0 \% & Contrôler les plis, les références et le fond des images & Prudencia \\ \arrayrulecolor{filet}\hline
+\nom{Calculs trop lents} & Un essai dure plus d'une heure & Mettre les mesures en cache, réduire les tirages & David \\ \arrayrulecolor{filet}\hline
+\nom{Absence d'un membre} & Pas de nouvelles au point du matin & La personne relectrice reprend le lot & David \\ \arrayrulecolor{filet}\hline
+\nom{Rapport rédigé trop tard} & Parties vides au jour 4 & Rédaction dès le jour 4, code figé le soir même & Patrick \\ \arrayrulecolor{filet}\hline
+\end{tabularx}}\par
+
+\textbf{En cas de retard.} On réduit le nombre de variantes comparées, jamais la rigueur du protocole.
+
+\clearpage\section{Lancement}
+
+Six actions à terminer le matin du jour 1 pour que chacun puisse commencer.
+
+{\small\renewcommand{\arraystretch}{1.45}\rowcolors{2}{ivoire}{white}
+\begin{tabularx}{\linewidth}{L{24mm}Y}
+\rowcolor{nuit}\entete{Qui} & \entete{Action} \\
+\nom{Tous} & Valider la répartition des lots et le calendrier \\ \arrayrulecolor{filet}\hline
+\nom{David} & Confirmer avec l'enseignant l'heure du rendu et le format attendu \\ \arrayrulecolor{filet}\hline
+\nom{Martha} & Obtenir l'archive signatures.rar (253 587 033 octets) et la partager \\ \arrayrulecolor{filet}\hline
+\nom{David} & Fixer l'heure du point quotidien et créer le dépôt partagé \\ \arrayrulecolor{filet}\hline
+\nom{Tous} & Installer Python, OpenCV, scikit-image, scikit-learn et Matplotlib \\ \arrayrulecolor{filet}\hline
+\nom{Tous} & Approuver les formats échangés entre les cinq étapes \\ \arrayrulecolor{filet}\hline
+\end{tabularx}}\par
+
+{\footnotesize\color{gray}Archive CEDAR : \url{https://cedar.buffalo.edu/NIJ/data/signatures.rar}. La page du projet n'affiche pas de licence : citer la source et ne pas redistribuer les images.}
+
+\vfill\noindent\colorbox{nuit}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\vspace{6mm}
+{\color{orr}$\blacklozenge\qquad\blacklozenge\qquad\blacklozenge$}\\[3mm]
+{\color{white}\Large Jour 5 : un système qui décide,\\des erreurs mesurées et expliquées.}\vspace{6mm}}}\vfill
+\end{document}
