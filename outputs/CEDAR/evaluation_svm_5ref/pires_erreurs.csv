@@ -1,0 +1,13 @@
+erreur,signataire,score,requete,references
+fausses_acceptations,6,2.063,forgeries_6_10.png,original_6_1.png original_6_10.png original_6_20.png original_6_22.png original_6_24.png
+fausses_acceptations,50,2.005,forgeries_50_5.png,original_50_3.png original_50_6.png original_50_12.png original_50_17.png original_50_18.png
+fausses_acceptations,7,1.790,forgeries_7_9.png,original_7_2.png original_7_4.png original_7_8.png original_7_9.png original_7_14.png
+fausses_acceptations,2,1.784,forgeries_2_13.png,original_2_1.png original_2_3.png original_2_10.png original_2_11.png original_2_13.png
+fausses_acceptations,26,1.753,forgeries_26_11.png,original_26_2.png original_26_11.png original_26_13.png original_26_17.png original_26_24.png
+fausses_acceptations,12,1.743,forgeries_12_12.png,original_12_6.png original_12_11.png original_12_12.png original_12_13.png original_12_14.png
+faux_rejets,24,-3.686,original_24_24.png,original_24_1.png original_24_2.png original_24_5.png original_24_17.png original_24_18.png
+faux_rejets,24,-3.175,original_24_13.png,original_24_1.png original_24_2.png original_24_5.png original_24_17.png original_24_18.png
+faux_rejets,24,-3.000,original_24_14.png,original_24_1.png original_24_2.png original_24_5.png original_24_17.png original_24_18.png
+faux_rejets,24,-2.864,original_24_21.png,original_24_1.png original_24_2.png original_24_5.png original_24_17.png original_24_18.png
+faux_rejets,52,-2.800,original_52_24.png,original_52_10.png original_52_16.png original_52_18.png original_52_19.png original_52_21.png
+faux_rejets,37,-2.452,original_37_10.png,original_37_1.png original_37_6.png original_37_11.png original_37_21.png original_37_24.png

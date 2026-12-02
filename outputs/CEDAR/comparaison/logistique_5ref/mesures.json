@@ -1,0 +1,16 @@
+{
+  "modele": "logistique",
+  "FAR": 0.12803030303030302,
+  "FRR": 0.11387559808612441,
+  "exactitude_equilibree": 0.8790470494417862,
+  "EER": 0.11969696969696969,
+  "AUC": 0.9470065084658386,
+  "EER_moyen_plis": 0.12070707070707072,
+  "EER_ecart_type_plis": 0.027825894596174953,
+  "FAR_aleatoires": 0.0,
+  "n_references": 5,
+  "n_plis": 5,
+  "n_tirages": 3,
+  "graine": 42,
+  "signataires": 55
+}

@@ -1,0 +1,16 @@
+{
+  "modele": "distance",
+  "FAR": 0.20782828282828283,
+  "FRR": 0.20432900432900433,
+  "exactitude_equilibree": 0.7939213564213564,
+  "EER": 0.20555555555555555,
+  "AUC": 0.8603045607591062,
+  "EER_moyen_plis": 0.20324675324675323,
+  "EER_ecart_type_plis": 0.029620965864461803,
+  "FAR_aleatoires": 0.010303030303030303,
+  "n_references": 3,
+  "n_plis": 5,
+  "n_tirages": 3,
+  "graine": 42,
+  "signataires": 55
+}
