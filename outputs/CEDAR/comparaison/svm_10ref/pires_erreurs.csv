@@ -1,0 +1,13 @@
+erreur,signataire,score,requete,references
+fausses_acceptations,26,2.409,forgeries_26_11.png,original_26_2.png original_26_6.png original_26_7.png original_26_8.png original_26_9.png original_26_10.png original_26_12.png original_26_13.png original_26_14.png original_26_20.png
+fausses_acceptations,5,2.331,forgeries_5_9.png,original_5_2.png original_5_3.png original_5_4.png original_5_11.png original_5_14.png original_5_18.png original_5_21.png original_5_22.png original_5_23.png original_5_24.png
+fausses_acceptations,12,2.121,forgeries_12_13.png,original_12_1.png original_12_2.png original_12_5.png original_12_9.png original_12_10.png original_12_11.png original_12_13.png original_12_18.png original_12_20.png original_12_24.png
+fausses_acceptations,5,1.974,forgeries_5_8.png,original_5_2.png original_5_3.png original_5_4.png original_5_11.png original_5_14.png original_5_18.png original_5_21.png original_5_22.png original_5_23.png original_5_24.png
+fausses_acceptations,48,1.909,forgeries_48_17.png,original_48_1.png original_48_2.png original_48_4.png original_48_7.png original_48_8.png original_48_9.png original_48_11.png original_48_15.png original_48_20.png original_48_22.png
+fausses_acceptations,48,1.843,forgeries_48_18.png,original_48_1.png original_48_2.png original_48_4.png original_48_7.png original_48_8.png original_48_9.png original_48_11.png original_48_15.png original_48_20.png original_48_22.png
+faux_rejets,37,-3.978,original_37_10.png,original_37_3.png original_37_7.png original_37_8.png original_37_14.png original_37_18.png original_37_20.png original_37_21.png original_37_22.png original_37_23.png original_37_24.png
+faux_rejets,36,-2.707,original_36_24.png,original_36_2.png original_36_5.png original_36_8.png original_36_9.png original_36_12.png original_36_13.png original_36_16.png original_36_17.png original_36_19.png original_36_20.png
+faux_rejets,5,-2.536,original_5_14.png,original_5_3.png original_5_4.png original_5_7.png original_5_8.png original_5_9.png original_5_11.png original_5_16.png original_5_18.png original_5_22.png original_5_24.png
+faux_rejets,24,-2.494,original_24_13.png,original_24_3.png original_24_4.png original_24_10.png original_24_12.png original_24_15.png original_24_18.png original_24_20.png original_24_21.png original_24_22.png original_24_23.png
+faux_rejets,7,-2.447,original_7_12.png,original_7_4.png original_7_6.png original_7_8.png original_7_9.png original_7_11.png original_7_15.png original_7_19.png original_7_20.png original_7_22.png original_7_23.png
+faux_rejets,11,-2.381,original_11_6.png,original_11_1.png original_11_2.png original_11_4.png original_11_7.png original_11_8.png original_11_10.png original_11_11.png original_11_16.png original_11_19.png original_11_22.png

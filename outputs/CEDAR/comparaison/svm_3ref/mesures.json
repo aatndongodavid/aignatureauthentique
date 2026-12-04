@@ -1,0 +1,16 @@
+{
+  "modele": "svm",
+  "FAR": 0.1431818181818182,
+  "FRR": 0.13564213564213565,
+  "exactitude_equilibree": 0.8605880230880231,
+  "EER": 0.13914141414141415,
+  "AUC": 0.9251120148089845,
+  "EER_moyen_plis": 0.13726551226551229,
+  "EER_ecart_type_plis": 0.025982041411949854,
+  "FAR_aleatoires": 0.0,
+  "n_references": 3,
+  "n_plis": 5,
+  "n_tirages": 3,
+  "graine": 42,
+  "signataires": 55
+}
